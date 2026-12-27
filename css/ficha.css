@@ -1,0 +1,37 @@
+/* La ficha para firmar: en pantalla se ve como la hoja que va a salir. */
+.ficha { background: #fff; width: 100%; max-width: 794px; margin: 0 auto; padding: 40px; border: 1px solid var(--border-color); display: grid; gap: 16px; font-size: 14px; }
+.ficha > header { display: flex; align-items: center; gap: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--color-primary); }
+.ficha > header p { color: var(--text-secondary); }
+.ficha > header h2 { font-size: 24px; }
+.ficha-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.ficha-datos dt { font-size: 12px; color: var(--text-secondary); }
+.ficha-datos dd { font-weight: 600; }
+.ficha th, .ficha td { padding: 5px 10px; border: 1px solid var(--border-color-dark); }
+.ficha th { background: var(--color-primary-light); color: var(--text-primary); }
+.ficha tfoot { font-weight: 700; }
+.ficha .meses { grid-template-columns: repeat(4, 1fr); gap: 12px 20px; }
+.ficha .mes { break-inside: avoid; }
+.ficha .mes h4 { font-size: 12px; margin-bottom: 2px; }
+.ficha .mes-dias { font-size: 10px; gap: 1px 0; }
+.ficha .mes-dias b { font-size: 9px; }
+.ficha .mes-dias span { line-height: 15px; }
+/* En el papel no se marcan ni el día de hoy ni las coincidencias: son cosa de la empresa */
+.ficha .mes-dias .hoy { box-shadow: none; }
+.ficha .mes-dias .c { background: var(--azul); color: #fff; }
+.firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 64px; break-inside: avoid; }
+.firmas div { border-top: 1px solid #000; padding-top: 6px; text-align: center; font-size: 12px; }
+
+@media (max-width: 700px) {
+  .no-imprimir h1 { flex-basis: 100%; }
+  .ficha { padding: 20px 14px; }
+  .contenido .ficha .meses { grid-template-columns: 1fr 1fr; }
+}
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+  body { background: #fff; }
+  .lateral, .no-imprimir, .flotantes { display: none !important; }
+  .contenido { margin: 0; padding: 0; max-width: none; display: block; }
+  .ficha { border: 0; padding: 0; max-width: none; }
+  .contenido .ficha .meses { grid-template-columns: repeat(4, 1fr); }
+  .ficha * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

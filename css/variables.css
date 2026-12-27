@@ -1,0 +1,237 @@
+/* ============================================
+   VARIABLES CSS - Sistema de Diseño
+   Vacaciones (mismos colores que Facturas)
+   Rediseño "papel cálido" — acento #175A4E
+   ============================================ */
+
+:root {
+  /* ----------------------------------------
+     COLORES PRINCIPALES
+     ---------------------------------------- */
+  --color-primary: #175A4E;
+  --color-primary-hover: #0E4038;
+  --color-primary-light: #E2EEE9;
+  --color-primary-dark: #0E4038;
+
+  --color-success: #1B7A4B;
+  --color-success-hover: #14603A;
+  --color-success-light: #E4F3EA;
+  --color-success-dark: #14603A;
+
+  --color-warning: #C99000;
+  --color-warning-hover: #A87800;
+  --color-warning-light: #FBF0D5;
+  --color-warning-dark: #7A5400;
+
+  --color-danger: #B3372B;
+  --color-danger-hover: #9C3024;
+  --color-danger-light: #FBE5E1;
+  --color-danger-dark: #8F2C22;
+
+  --color-info: #5C6E8A;
+  --color-info-light: #E7EBF1;
+
+  /* Alias semánticos usados por componentes JS (toast, states, icons) */
+  --color-success-50: #EDF7F0;
+  --color-success-100: #E4F3EA;
+  --color-success-700: #14603A;
+  --color-danger-50: #FDF3F1;
+  --color-danger-100: #FBE5E1;
+  --color-danger-700: #8F2C22;
+  --color-warning-50: #FDF7E6;
+  --color-warning-100: #FBF0D5;
+  --color-warning-700: #7A5400;
+  --color-info-50: #EFF2F6;
+  --color-info-100: #E7EBF1;
+  --color-info-700: #47566C;
+  --color-error: #B3372B;
+  --color-error-light: #FBE5E1;
+  --color-error-border: #F4CCC5;
+  --color-error-dark: #8F2C22;
+  --color-blue-600: #175A4E;
+  --color-red-600: #B3372B;
+
+  /* Alias que los módulos de página ya usaban sin que estuvieran definidos.
+     Mientras faltaron, esas reglas no pintaban nada: los mensajes de error
+     salían del color heredado en vez de rojos, y los fondos tenues de las
+     filas en negativo o de los avisos no aparecían. Se mapean contra la
+     paleta de arriba, no contra colores nuevos, para que nada se salga del
+     sistema. */
+  --color-red-50: #FDF3F1;
+  --color-red-100: #FBE5E1;
+  --color-red-200: #F4CCC5;
+  --color-red-500: #B3372B;
+  --color-green-600: #1B7A4B;
+  --color-orange-50: #FDF7E6;
+  --color-blue-100: #E7EBF1;
+  --color-purple-100: #EDE6EB;
+  --color-purple-700: #6B4560;
+  --color-primary-50: #EDF4F1;
+  --color-primary-100: #E2EEE9;
+  --color-primary-200: #C3DCD4;
+  --color-primary-600: #175A4E;
+  --color-primary-700: #0E4038;
+  --color-success-200: #C7E6D3;
+  --color-success-600: #1B7A4B;
+  --color-warning-200: #F2E0AC;
+  --color-warning-600: #C99000;
+  --color-danger-600: #B3372B;
+  --color-info-200: #CFD8E4;
+  --success: #1B7A4B;
+  --warning: #C99000;
+  --error: #B3372B;
+  --info: #5C6E8A;
+
+  /* Acento cámara/escáner */
+  --color-scan-accent: #E8C15A;
+  --color-scan-bg: #121411;
+
+  /* ----------------------------------------
+     COLORES NEUTROS (escala tinta cálida)
+     ---------------------------------------- */
+  --color-white: #FFFFFF;
+  --color-gray-50: #FAF8F3;
+  --color-gray-100: #F4F2ED;
+  --color-gray-200: #E4E0D8;
+  --color-gray-300: #D8D4C9;
+  --color-gray-400: #8A857A;
+  --color-gray-500: #6B675E;
+  --color-gray-600: #55524A;
+  --color-gray-700: #3E3B34;
+  --color-gray-800: #262521;
+  --color-gray-900: #1A1915;
+  --color-black: #000000;
+
+  /* ----------------------------------------
+     COLORES DE FONDO
+     ---------------------------------------- */
+  --bg-primary: var(--color-gray-100);
+  --bg-secondary: var(--color-white);
+  --bg-sidebar: var(--color-white);
+  --bg-header: var(--color-white);
+  --bg-desk: #E9E6DF;
+  --bg-row-active: #FAF8F3;
+  --bg-row-overdue: #FDF3F1;
+  --bg-separator: #F0EDE6;
+
+  /* ----------------------------------------
+     COLORES DE TEXTO
+     ---------------------------------------- */
+  --text-primary: var(--color-gray-900);
+  --text-secondary: var(--color-gray-600);
+  /* gray-400 (#8A857A) daba 3.67:1 sobre blanco y 3.28:1 sobre el fondo de
+     papel: por debajo del 4.5:1 que pide WCAG para texto normal. gray-500
+     sube a 5.0-5.6:1 en los cuatro fondos de la app sin salirse de la
+     paleta cálida. */
+  --text-muted: var(--color-gray-500);
+  --text-inverse: #F2F0E9;
+  --text-link: var(--color-primary);
+
+  /* ----------------------------------------
+     COLORES DE BORDES
+     ---------------------------------------- */
+  --border-color: var(--color-gray-200);
+  --border-color-dark: var(--color-gray-300);
+
+  /* ----------------------------------------
+     TIPOGRAFÍA
+     ---------------------------------------- */
+  --font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-family-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Consolas, monospace;
+
+  /* Tamaños de fuente */
+  --font-size-xs: 0.75rem;     /* 12px */
+  --font-size-sm: 0.875rem;    /* 14px */
+  --font-size-base: 1rem;      /* 16px */
+  --font-size-lg: 1.125rem;    /* 18px */
+  --font-size-xl: 1.25rem;     /* 20px */
+  --font-size-2xl: 1.5rem;     /* 24px */
+  --font-size-3xl: 1.875rem;   /* 30px */
+  --font-size-4xl: 2.25rem;    /* 36px */
+
+  /* Pesos de fuente */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Altura de línea */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Tracking para labels/eyebrows en mayúsculas */
+  --letter-spacing-eyebrow: 0.06em;
+  --letter-spacing-tight: -0.01em;
+
+  /* ----------------------------------------
+     ESPACIADO
+     ---------------------------------------- */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-10: 2.5rem;   /* 40px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+
+  /* ----------------------------------------
+     BORDES
+     ---------------------------------------- */
+  --border-radius-sm: 5px;
+  --border-radius-md: 11px;    /* inputs */
+  --border-radius-lg: 12px;    /* botones */
+  --border-radius-xl: 14px;    /* cards */
+  --border-radius-2xl: 16px;   /* card hero */
+  --border-radius-full: 9999px;
+
+  /* Nombres cortos que ya se usaban en responsive.css y en algún módulo sin
+     estar definidos: las esquinas salían rectas donde debían ir redondeadas. */
+  --border-radius: var(--border-radius-md);
+  --radius-sm: var(--border-radius-sm);
+  --radius-md: var(--border-radius-md);
+  --radius-lg: var(--border-radius-lg);
+  --radius-xl: var(--border-radius-xl);
+  --radius-full: var(--border-radius-full);
+
+  --border-width: 1px;
+  --border-width-2: 2px;
+
+  /* ----------------------------------------
+     SOMBRAS (suaves, tinta cálida)
+     ---------------------------------------- */
+  --shadow-sm: 0 1px 2px 0 rgba(26, 25, 21, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(26, 25, 21, 0.08), 0 2px 4px -1px rgba(26, 25, 21, 0.04);
+  --shadow-lg: 0 10px 18px -4px rgba(26, 25, 21, 0.1), 0 4px 6px -2px rgba(26, 25, 21, 0.05);
+  --shadow-xl: 0 20px 28px -6px rgba(26, 25, 21, 0.12), 0 10px 10px -5px rgba(26, 25, 21, 0.04);
+  --shadow-accent: 0 4px 12px rgba(23, 90, 78, 0.35);
+
+  /* ----------------------------------------
+     TRANSICIONES
+     ---------------------------------------- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* ----------------------------------------
+     Z-INDEX
+     ---------------------------------------- */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 10000;
+  --z-modal: 10001;
+  --z-toast: 10002;
+
+  /* ----------------------------------------
+     LAYOUT
+     ---------------------------------------- */
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 70px;
+  --header-height: 64px;
+  --container-max-width: 1200px;
+}
